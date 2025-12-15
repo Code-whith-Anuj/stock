@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Indian Stock Scanner</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>📈 Indian Stock Scanner</h1>
+    <p>Frontend on GitHub Pages • Backend on Render</p>
+  </header>
+
+  <main>
+    <section class="form-section">
+      <h2>Run Scan</h2>
+      <label>Tickers (comma separated)</label>
+      <textarea id="tickers">RELIANCE.NS, TCS.NS, HDFCBANK.NS</textarea>
+
+      <div class="row">
+        <div>
+          <label>Years</label>
+          <input type="number" id="years" value="3" min="1" max="10">
+        </div>
+        <div>
+          <label>Top N</label>
+          <input type="number" id="topn" value="10" min="1" max="50">
+        </div>
+      </div>
+
+      <button onclick="runScan()">Run Scanner</button>
+    </section>
+
+    <section class="result-section">
+      <h2>Results</h2>
+      <div id="status">Waiting for scan...</div>
+      <table id="resultsTable">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Ticker</th>
+            <th>Price</th>
+            <th>Composite</th>
+            <th>Momentum</th>
+            <th>Quality</th>
+            <th>1Y Return</th>
+            <th>Volatility</th>
+            <th>Above 200 SMA</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>Educational only • Not financial advice</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
